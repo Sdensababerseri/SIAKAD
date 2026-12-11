@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIAKAD Digital | SD Negeri 1 Bandung</title>
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1L26dQQNslAWxWbd6nIUtromJIFDeovSR" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #090e1a;
+      --navy-900: #0f172a;
+      --blue-800: #1e3a8a;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-50: #eff6ff;
+      --emerald-600: #059669;
+      --emerald-50: #ecfdf5;
+      --amber-600: #d97706;
+      --amber-50: #fffbeb;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--slate-100);
+      background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+      color: var(--slate-900);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+    }
+
+    /* Top Institutional Bar */
+    .top-utility {
+      background: var(--navy-950);
+      color: #94a3b8;
+      font-size: 12px;
+      padding: 8px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .top-utility-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Main Container */
+    .main-container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 28px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .portal-shell {
+      background: var(--white);
+      border-radius: 20px;
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+      overflow: hidden;
+    }
+
+    /* Executive Header */
+    .portal-header {
+      background: linear-gradient(125deg, var(--navy-900) 0%, var(--blue-800) 65%, #1e40af 100%);
+      color: var(--white);
+      padding: 34px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portal-header::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-frame {
+      width: 76px;
+      height: 76px;
+      background: var(--white);
+      border-radius: 18px;
+      padding: 8px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-info .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .brand-info h1 {
+      font-size: clamp(20px, 2.6vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .brand-info p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    /* Quick Search Box */
+    .search-box {
+      position: relative;
+      min-width: 260px;
+      flex: 0 1 300px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input::placeholder {
+      color: #cbd5e1;
+    }
+
+    .search-box input:focus {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: #93c5fd;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #cbd5e1;
+      pointer-events: none;
+    }
+
+    /* Navigation Tabs Bar */
+    .nav-bar {
+      background: var(--slate-50);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow-x: auto;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .tab-pill {
+      padding: 9px 16px;
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-600);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-pill:hover {
+      border-color: #cbd5e1;
+      color: var(--slate-900);
+      background: #f1f5f9;
+    }
+
+    .tab-pill.active {
+      background: var(--blue-700);
+      border-color: var(--blue-700);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    .tab-pill.osn.active {
+      background: var(--amber-600);
+      border-color: var(--amber-600);
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+    }
+
+    .tab-pill.cat.active {
+      background: var(--emerald-600);
+      border-color: var(--emerald-600);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+
+    .divider-v {
+      width: 1px;
+      background: var(--slate-200);
+      margin: 2px 4px;
+      flex-shrink: 0;
+    }
+
+    /* Tab Content Area */
+    .content-area {
+      padding: 32px 36px 40px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: smoothFade 0.28s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes smoothFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .section-meta h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--slate-900);
+      letter-spacing: -0.01em;
+    }
+
+    .section-meta p {
+      font-size: 13px;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    .phase-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: var(--blue-50);
+      color: var(--blue-700);
+      border: 1px solid #dbeafe;
+    }
+
+    .phase-badge.osn {
+      background: var(--amber-50);
+      color: var(--amber-600);
+      border-color: #fde68a;
+    }
+
+    .phase-badge.cat {
+      background: var(--emerald-50);
+      color: var(--emerald-600);
+      border-color: #a7f3d0;
+    }
+
+    /* Service Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .service-card:hover {
+      border-color: var(--blue-600);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.1);
+    }
+
+    .service-card.osn:hover { border-color: var(--amber-600); }
+    .service-card.cat:hover { border-color: var(--emerald-600); }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--blue-50);
+      color: var(--blue-700);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .icon-wrap.osn { background: var(--amber-50); color: var(--amber-600); }
+    .icon-wrap.cat { background: var(--emerald-50); color: var(--emerald-600); }
+
+    .card-code {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-500);
+      background: var(--slate-100);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .service-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      font-size: 13.5px;
+      color: var(--slate-600);
+      margin-bottom: 20px;
+      line-height: 1.55;
+    }
+
+    .card-footer {
+      padding-top: 14px;
+      border-top: 1px solid var(--slate-100);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue-700);
+    }
+
+    .service-card.osn .card-footer { color: var(--amber-600); }
+    .service-card.cat .card-footer { color: var(--emerald-600); }
+
+    .arrow-icon {
+      transition: transform 0.2s ease;
+    }
+
+    .service-card:hover .arrow-icon {
+      transform: translateX(4px);
+    }
+
+    /* Footer */
+    .portal-footer {
+      background: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+      padding: 18px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--slate-500);
+    }
+
+    .empty-search {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--slate-500);
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .portal-header {
+        padding: 24px 20px;
+      }
+      .brand-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .search-box {
+        width: 100%;
+        flex: 1 1 100%;
+      }
+      .nav-bar {
+        padding: 12px 16px;
+      }
+      .content-area {
+        padding: 24px 20px;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .portal-footer {
+        padding: 16px 20px;
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bilah Identitas Atas -->
+  <div class="top-utility">
+    <div class="top-utility-inner">
+      <div>SD NEGERI 1 BANDUNG &bull; NPSN: 20305250 &bull; KEC. KEBUMEN</div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>Sistem Akademik Aktif &bull; Tahun Ajaran 2026/2027</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-container">
+    <div class="portal-shell">
+      
+      <!-- Header Eksekutif -->
+      <header class="portal-header">
+        <div class="header-flex">
+          <div class="brand-group">
+            <div class="logo-frame">
+              <img src="https://lh3.googleusercontent.com/d/1L26dQQNslAWxWbd6nIUtromJIFDeovSR" alt="Logo SD Negeri 1 Bandung" />
+            </div>
+            <div class="brand-info">
+              <span class="eyebrow">Sistem Informasi Akademik</span>
+              <h1>PORTAL SIAKAD DIGITAL</h1>
+              <p>SD Negeri 1 Bandung &bull; SDENSABA BERSERI</p>
+            </div>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="quickSearch" placeholder="Cari jadwal, modul, OSN, CAT..." onkeyup="filterCards()" />
+          </div>
+        </div>
+      </header>
+
+      <!-- Navigasi Tab -->
+      <nav class="nav-bar" aria-label="Navigasi Jenjang dan Program">
+        <div class="nav-tabs" role="tablist">
+          <button type="button" class="tab-pill active" onclick="switchTab(event, 'kelas1')">Kelas 1</button>
+          <button type="button" class="tab-pill" onclick="switchTab(event, 'kelas2')">Kelas 2</button>
+          <button type="button" class="tab-pill" onclick="switchTab(event, 'kelas3')">Kelas 3</button>
+          <button type="button" class="tab-pill" onclick="switchTab(event, 'kelas4')">Kelas 4</button>
+          <button type="button" class="tab-pill" onclick="switchTab(event, 'kelas5')">Kelas 5</button>
+          <button type="button" class="tab-pill" onclick="switchTab(event, 'kelas6')">Kelas 6</button>
+          <div class="divider-v"></div>
+          <button type="button" class="tab-pill osn" onclick="switchTab(event, 'osn')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            Program OSN
+          </button>
+          <button type="button" class="tab-pill cat" onclick="switchTab(event, 'cat')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            Ujian CAT
+          </button>
+        </div>
+      </nav>
+
+      <!-- Area Konten -->
+      <div class="content-area">
+
+        <!-- KELAS 1 -->
+        <section id="kelas1" class="tab-panel active">
+          <div class="section-meta">
+            <div>
+              <h2>Layanan Akademik Kelas 1</h2>
+              <p>Administrasi pembelajaran, jadwal tatap muka, dan perangkat ajar dasar.</p>
+            </div>
+            <span class="phase-badge">Kurikulum Merdeka &bull; Fase A</span>
+          </div>
+          <div class="cards-grid">
+            <a href="#LINK_JADWAL_K1" target="_blank" class="service-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                  <span class="card-code">KLS-01A</span>
+                </div>
+                <h3>Jadwal Pelajaran</h3>
+                <p>Agenda kegiatan belajar mengajar harian serta jadwal pembiasaan karakter Kelas 1.</p>
+              </div>
+              <div class="card-footer"><span>Buka Jadwal</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+            <a href="#LINK_MATERI_K1" target="_blank" class="service-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+                  <span class="card-code">KLS-01B</span>
+                </div>
+                <h3>E-Modul &amp; Bahan Ajar</h3>
+                <p>Repositori buku teks digital, Lembar Kerja Peserta Didik (LKPD), dan tugas rumah.</p>
+              </div>
+              <div class="card-footer"><span>Akses Repositori</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+            <a href="#LINK_NILAI_K1" target="_blank" class="service-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+                  <span class="card-code">KLS-01C</span>
+                </div>
+                <h3>Presensi &amp; Rekap Nilai</h3>
+                <p>Pemantauan kehadiran siswa secara berkala dan laporan capaian asesmen formatif.</p>
+              </div>
+              <div class="card-footer"><span>Lihat Laporan</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+          </div>
+        </section>
+
+        <!-- KELAS 2 -->
+        <section id="kelas2" class="tab-panel">
+          <div class="section-meta">
+            <div>
+              <h2>Layanan Akademik Kelas 2</h2>
+              <p>Administrasi pembelajaran, jadwal tatap muka, dan perangkat ajar dasar.</p>
+            </div>
+            <span class="phase-badge">Kurikulum Merdeka &bull; Fase A</span>
+          </div>
+          <div class="cards-grid">
+            <a href="#LINK_JADWAL_K2" target="_blank" class="service-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                  <span class="card-code">KLS-02A</span>
+                </div>
+                <h3>Jadwal Pelajaran</h3>
+                <p>Jadwal kegiatan belajar mengajar semester berjalan Kelas 2.</p>
+              </div>
+              <div class="card-footer"><span>Buka Jadwal</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+            <a href="#LINK_MATERI_K2" target="_blank" class="service-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+                  <span class="card-code">KLS-02B</span>
+                </div>
+                <h3>E-Modul &amp; Bahan Ajar</h3>
+                <p>Materi pembelajaran tematik, literasi membaca, dan lembar latihan mandiri.</p>
+              </div>
+              <div class="card-footer"><span>Akses Repositori</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+            <a href="#LINK_NILAI_K2" target="_blank" class="service-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+                  <span class="card-code">KLS-02C</span>
+                </div>
+                <h3>Presensi &amp; Rekap Nilai</h3>
+                <p>Rekapitulasi kehadiran harian dan hasil evaluasi belajar peserta didik.</p>
+              </div>
+              <div class="card-footer"><span>Lihat Laporan</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+          </div>
+        </section>
+
+        <!-- KELAS 3 -->
+        <section id="kelas3" class="tab-panel">
+          <div class="section-meta">
+            <div>
+              <h2>Layanan Akademik Kelas 3</h2>
+              <p>Administrasi pembelajaran, jadwal mata pelajaran, dan bahan ajar penguatan.</p>
+            </div>
+            <span class="phase-badge">Kurikulum Merdeka &bull; Fase B</span>
+          </div>
+          <div class="cards-grid">
+            <a href="#LINK_JADWAL_K3" target="_blank" class="service-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                  <span class="card-code">KLS-03A</span>
+                </div>
+                <h3>Jadwal Pelajaran</h3>
+                <p>Jadwal KBM per mata pelajaran dan kegiatan kokurikuler Kelas 3.</p>
+              </div>
+              <div class="card-footer"><span>Buka Jadwal</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+            <a href="#LINK_MATERI_K3" target="_blank" class="service-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+                  <span class="card-code">KLS-03B</span>
+                </div>
+                <h3>E-Modul &amp; Bahan Ajar</h3>
+                <p>Kumpulan modul belajar IPAS, Matematika, Bahasa, dan tugas terstruktur.</p>
+              </div>
+              <div class="card-footer"><span>Akses Repositori</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+            <a href="#LINK_NILAI_K3" target="_blank" class="service-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+                  <span class="card-code">KLS-03C</span>
+                </div>
+                <h3>Presensi &amp; Rekap Nilai</h3>
+                <p>Data kehadiran dan progres penilaian harian maupun tengah semester.</p>
+              </div>
+              <div class="card-footer"><span>Lihat Laporan</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+          </div>
+        </section>
+
+        <!-- KELAS 4 -->
+        <section id="kelas4" class="tab-panel">
+          <div class="section-meta">
+            <div>
+              <h2>Layanan Akademik Kelas 4</h2>
+              <p>Administrasi pembelajaran, jadwal mata pelajaran, dan bahan ajar penguatan.</p>
+            </div>
+            <span class="phase-badge">Kurikulum Merdeka &bull; Fase B</span>
+          </div>
+          <div class="cards-grid">
+            <a href="#LINK_JADWAL_K4" target="_blank" class="service-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                  <span class="card-code">KLS-04A</span>
+                </div>
+                <h3>Jadwal Pelajaran</h3>
+                <p>Jadwal pembelajaran reguler dan proyek berbasis lingkungan Kelas 4.</p>
+              </div>
+              <div class="card-footer"><span>Buka Jadwal</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+            <a href="#LINK_MATERI_K4" target="_blank" class="service-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+                  <span class="card-code">KLS-04B</span>
+                </div>
+                <h3>E-Modul &amp; Bahan Ajar</h3>
+                <p>Perangkat ajar digital, rangkuman materi, dan lembar aktivitas siswa.</p>
+              </div>
+              <div class="card-footer"><span>Akses Repositori</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+            <a href="#LINK_NILAI_K4" target="_blank" class="service-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+                  <span class="card-code">KLS-04C</span>
+                </div>
+                <h3>Presensi &amp; Rekap Nilai</h3>
+                <p>Transparansi rekap kehadiran dan capaian kompetensi per mata pelajaran.</p>
+              </div>
+              <div class="card-footer"><span>Lihat Laporan</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+          </div>
+        </section>
+
+        <!-- KELAS 5 -->
+        <section id="kelas5" class="tab-panel">
+          <div class="section-meta">
+            <div>
+              <h2>Layanan Akademik Kelas 5</h2>
+              <p>Portal pembelajaran terpadu, tugas daring, dan persiapan Asesmen Nasional (ANBK).</p>
+            </div>
+            <span class="phase-badge">Kurikulum Merdeka &bull; Fase C</span>
+          </div>
+          <div class="cards-grid">
+            <a href="#LINK_JADWAL_K5" target="_blank" class="service-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                  <span class="card-code">KLS-05A</span>
+                </div>
+                <h3>Jadwal Pelajaran &amp; ANBK</h3>
+                <p>Jadwal pelajaran utama serta sesi pengayaan literasi dan numerasi Kelas 5.</p>
+              </div>
+              <div class="card-footer"><span>Buka Jadwal</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+            <a href="#LINK_MATERI_K5" target="_blank" class="service-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+                  <span class="card-code">KLS-05B</span>
+                </div>
+                <h3>Portal Tugas &amp; E-Modul</h3>
+                <p>Akses tugas daring IPAS, Matematika, Seni Rupa, dan modul pembelajaran interaktif.</p>
+              </div>
+              <div class="card-footer"><span>Masuk Portal Kelas</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+            <a href="#LINK_NILAI_K5" target="_blank" class="service-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+                  <span class="card-code">KLS-05C</span>
+                </div>
+                <h3>Presensi &amp; Rekap Nilai</h3>
+                <p>Monitoring kehadiran siswa serta rekapitulasi nilai sumatif dan tugas daring.</p>
+              </div>
+              <div class="card-footer"><span>Lihat Laporan</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+          </div>
+        </section>
+
+        <!-- KELAS 6 -->
+        <section id="kelas6" class="tab-panel">
+          <div class="section-meta">
+            <div>
+              <h2>Layanan Akademik Kelas 6</h2>
+              <p>Program pemantapan kelulusan, kisi-kisi ujian akhir, dan rekap hasil Try Out.</p>
+            </div>
+            <span class="phase-badge">Kurikulum Merdeka &bull; Fase C</span>
+          </div>
+          <div class="cards-grid">
+            <a href="#LINK_JADWAL_K6" target="_blank" class="service-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                  <span class="card-code">KLS-06A</span>
+                </div>
+                <h3>Jadwal &amp; Bimbingan Belajar</h3>
+                <p>Jadwal pembelajaran reguler dan jam tambahan pendalaman materi Kelas 6.</p>
+              </div>
+              <div class="card-footer"><span>Buka Jadwal</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+            <a href="#LINK_MATERI_K6" target="_blank" class="service-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+                  <span class="card-code">KLS-06B</span>
+                </div>
+                <h3>Kisi-Kisi &amp; Bank Soal</h3>
+                <p>Kumpulan ringkasan materi esensial dan paket latihan Ujian Sekolah.</p>
+              </div>
+              <div class="card-footer"><span>Akses Bank Soal</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+            <a href="#LINK_NILAI_K6" target="_blank" class="service-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+                  <span class="card-code">KLS-06C</span>
+                </div>
+                <h3>Rekap Nilai &amp; Try Out</h3>
+                <p>Evaluasi capaian skor Try Out berkala dan kelengkapan administrasi kelulusan.</p>
+              </div>
+              <div class="card-footer"><span>Lihat Laporan</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+          </div>
+        </section>
+
+        <!-- OSN -->
+        <section id="osn" class="tab-panel">
+          <div class="section-meta">
+            <div>
+              <h2>Pembinaan Olimpiade Sains Nasional (OSN)</h2>
+              <p>Pusat pengembangan talenta sains peserta didik SD Negeri 1 Bandung.</p>
+            </div>
+            <span class="phase-badge osn">Puspresnas &bull; Talenta Sains</span>
+          </div>
+          <div class="cards-grid">
+            <a href="#LINK_OSN_MTK" target="_blank" class="service-card osn">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap osn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+                  <span class="card-code">OSN-MTK</span>
+                </div>
+                <h3>OSN Matematika</h3>
+                <p>Silabus pembinaan, strategi pemecahan masalah, dan arsip pembahasan soal olimpiade.</p>
+              </div>
+              <div class="card-footer"><span>Masuk Ruang MTK</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+            <a href="#LINK_OSN_IPA" target="_blank" class="service-card osn">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap osn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 9h4"/><path d="M10 3v6l-4 8a2 2 0 0 0 1.8 3h8.4a2 2 0 0 0 1.8-3l-4-8V3"/></svg></div>
+                  <span class="card-code">OSN-IPA</span>
+                </div>
+                <h3>OSN Ilmu Pengetahuan Alam</h3>
+                <p>Modul pengayaan konsep fisika-biologi dasar, panduan praktikum, dan latihan soal.</p>
+              </div>
+              <div class="card-footer"><span>Masuk Ruang IPA</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+            <a href="#LINK_OSN_IPS" target="_blank" class="service-card osn">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap osn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+                  <span class="card-code">OSN-IPS</span>
+                </div>
+                <h3>OSN Ilmu Pengetahuan Sosial</h3>
+                <p>Wawasan geografi, sejarah nasional, ekonomi kerakyatan, dan kebhinekaan.</p>
+              </div>
+              <div class="card-footer"><span>Masuk Ruang IPS</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+          </div>
+        </section>
+
+        <!-- CAT -->
+        <section id="cat" class="tab-panel">
+          <div class="section-meta">
+            <div>
+              <h2>Computer Assisted Test (CAT)</h2>
+              <p>Sistem evaluasi dan ujian berbasis komputer terstandar dengan kode akses peserta.</p>
+            </div>
+            <span class="phase-badge cat">Exam Portal &bull; CBT System</span>
+          </div>
+          <div class="cards-grid">
+            <a href="#LINK_CAT_ASAS" target="_blank" class="service-card cat">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap cat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+                  <span class="card-code">CAT-SUMATIF</span>
+                </div>
+                <h3>Asesmen Sumatif (ASTS / ASAS)</h3>
+                <p>Portal resmi ujian tengah semester dan akhir semester berbasis komputer.</p>
+              </div>
+              <div class="card-footer"><span>Mulai Ujian</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+            <a href="#LINK_CAT_TRYOUT" target="_blank" class="service-card cat">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap cat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                  <span class="card-code">CAT-TRYOUT</span>
+                </div>
+                <h3>Try Out &amp; Simulasi ANBK</h3>
+                <p>Latihan soal literasi, numerasi, dan simulasi ujian dengan pengatur waktu otomatis.</p>
+              </div>
+              <div class="card-footer"><span>Mulai Simulasi</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+            <a href="#LINK_CAT_SELEKSI" target="_blank" class="service-card cat">
+              <div>
+                <div class="card-top">
+                  <div class="icon-wrap cat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                  <span class="card-code">CAT-SELEKSI</span>
+                </div>
+                <h3>Seleksi OSN Tingkat Sekolah</h3>
+                <p>Tes penjaringan peserta olimpiade sains secara daring dan terukur.</p>
+              </div>
+              <div class="card-footer"><span>Ikuti Seleksi</span><span class="arrow-icon">&rarr;</span></div>
+            </a>
+          </div>
+        </section>
+
+        <div id="emptySearch" class="empty-search">
+          Tidak ditemukan layanan yang cocok dengan kata kunci pencarian Anda.
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <footer class="portal-footer">
+        <div>&copy; 2026 <strong>SD Negeri 1 Bandung</strong>. Hak Cipta Dilindungi Undang-Undang.</div>
+        <div>Portal SIAKAD Digital &bull; Kebumen, Jawa Tengah</div>
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    function switchTab(evt, tabId) {
+      // Reset pencarian jika sedang aktif
+      const searchInput = document.getElementById('quickSearch');
+      if (searchInput.value.trim() !== '') {
+        searchInput.value = '';
+        document.querySelectorAll('.service-card').forEach(c => c.style.display = '');
+        document.getElementById('emptySearch').style.display = 'none';
+      }
+
+      const panels = document.querySelectorAll('.tab-panel');
+      const pills = document.querySelectorAll('.tab-pill');
+
+      panels.forEach(panel => panel.classList.remove('active'));
+      pills.forEach(pill => pill.classList.remove('active'));
+
+      document.getElementById(tabId).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+
+    function filterCards() {
+      const query = document.getElementById('quickSearch').value.toLowerCase().trim();
+      const panels = document.querySelectorAll('.tab-panel');
+      const pills = document.querySelectorAll('.tab-pill');
+      const emptyMsg = document.getElementById('emptySearch');
+
+      if (query === '') {
+        // Kembalikan ke tab yang sedang aktif
+        panels.forEach(p => p.classList.remove('active'));
+        const activePill = document.querySelector('.tab-pill.active') || pills[0];
+        const targetId = activePill.getAttribute('onclick').match(/'([^']+)'/)[1];
+        document.getElementById(targetId).classList.add('active');
+        document.querySelectorAll('.service-card').forEach(c => c.style.display = '');
+        emptyMsg.style.display = 'none';
+        return;
+      }
+
+      // Tampilkan semua panel sementara untuk pencarian lintas tab
+      let matchCount = 0;
+      panels.forEach(panel => {
+        let panelHasMatch = false;
+        const cards = panel.querySelectorAll('.service-card');
+        cards.forEach(card => {
+          const text = card.innerText.toLowerCase();
+          if (text.includes(query)) {
+            card.style.display = '';
+            panelHasMatch = true;
+            matchCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+        panel.classList.toggle('active', panelHasMatch);
+      });
+
+      emptyMsg.style.display = matchCount === 0 ? 'block' : 'none';
+    }
+  </script>
+
+</body>
+</html>
